@@ -1,7 +1,15 @@
 import type { CatMood } from '../utils/streakUtils';
 
 export type CatVariant = 'gray' | 'ginger' | 'tuxedo' | 'cream';
-export type CatBackground = 'cream' | 'park' | 'sunset' | 'night';
+export type CatBackground =
+  | 'cream'
+  | 'park'
+  | 'sunset'
+  | 'night'
+  | 'beach'
+  | 'snow'
+  | 'sakura'
+  | 'space';
 export type CatAccessory =
   | 'none'
   | 'ribbon'
@@ -30,7 +38,17 @@ export type CatAccessory =
   | 'police_vest'
   | 'glasses'
   | 'white_dress'
-  | 'bee_suit';
+  | 'bee_suit'
+  | 'frog_hat'
+  | 'bunny_ears'
+  | 'pirate_hat'
+  | 'astro_helm'
+  | 'cowboy_hat'
+  | 'flower_crown'
+  | 'cape'
+  | 'tuxedo_suit'
+  | 'overalls'
+  | 'kimono';
 
 export interface CatAccessoryInfo {
   id: CatAccessory;
@@ -48,12 +66,16 @@ export const CAT_BACKGROUNDS: { id: CatBackground; label: string }[] = [
   { id: 'park', label: 'Park' },
   { id: 'sunset', label: 'Sunset' },
   { id: 'night', label: 'Night' },
+  { id: 'beach', label: 'Beach' },
+  { id: 'snow', label: 'Snow' },
+  { id: 'sakura', label: 'Sakura' },
+  { id: 'space', label: 'Space' },
 ];
 
 export function getSavedCatBackground(): CatBackground {
   const val = localStorage.getItem(CAT_BG_STORAGE_KEY);
-  if (val === 'cream' || val === 'park' || val === 'sunset' || val === 'night') {
-    return val;
+  if (val && CAT_BACKGROUNDS.some((b) => b.id === val)) {
+    return val as CatBackground;
   }
   return 'park';
 }
@@ -126,6 +148,139 @@ export function CatSceneBackdrop({ bg }: { bg: CatBackground }) {
     );
   }
 
+  if (bg === 'beach') {
+    return (
+      <svg
+        viewBox="0 0 64 48"
+        preserveAspectRatio="none"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full pointer-events-none"
+      >
+        {/* Sunny Sky */}
+        <rect x="0" y="0" width="64" height="24" fill="#7DD3FC" />
+        <rect x="50" y="4" width="7" height="7" fill="#FFEC27" />
+        <rect x="10" y="5" width="10" height="3" fill="#FFF1E8" />
+        <rect x="12" y="3" width="6" height="2" fill="#FFF1E8" />
+        {/* Ocean & Waves */}
+        <rect x="0" y="24" width="64" height="11" fill="#29ADFF" />
+        <rect x="8" y="27" width="8" height="1" fill="#FFF1E8" />
+        <rect x="36" y="29" width="10" height="1" fill="#FFF1E8" />
+        <rect x="0" y="34" width="64" height="2" fill="#FFF1E8" />
+        {/* Warm Sand */}
+        <rect x="0" y="35" width="64" height="13" fill="#FFCCAA" />
+        <rect x="0" y="43" width="64" height="5" fill="#FFA300" opacity="0.35" />
+        {/* Palm Tree on left */}
+        <rect x="6" y="18" width="3" height="19" fill="#AB5236" />
+        <rect x="7" y="15" width="3" height="5" fill="#AB5236" />
+        <rect x="1" y="12" width="8" height="3" fill="#008751" />
+        <rect x="9" y="11" width="9" height="3" fill="#00A86B" />
+        <rect x="4" y="9" width="9" height="3" fill="#00E436" />
+      </svg>
+    );
+  }
+
+  if (bg === 'snow') {
+    return (
+      <svg
+        viewBox="0 0 64 48"
+        preserveAspectRatio="none"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full pointer-events-none"
+      >
+        {/* Crisp Winter Sky */}
+        <rect x="0" y="0" width="64" height="33" fill="#93C5FD" />
+        <rect x="0" y="0" width="64" height="14" fill="#60A5FA" />
+        {/* Falling Pixel Snowflakes */}
+        <rect x="8" y="6" width="2" height="2" fill="#FFFFFF" />
+        <rect x="22" y="12" width="2" height="2" fill="#FFFFFF" />
+        <rect x="38" y="5" width="2" height="2" fill="#FFFFFF" />
+        <rect x="52" y="14" width="2" height="2" fill="#FFFFFF" />
+        <rect x="16" y="22" width="2" height="2" fill="#FFFFFF" />
+        <rect x="46" y="21" width="2" height="2" fill="#FFFFFF" />
+        {/* Snowy Pine Trees */}
+        <rect x="7" y="27" width="3" height="7" fill="#7E2553" />
+        <rect x="3" y="22" width="11" height="6" fill="#008751" />
+        <rect x="5" y="17" width="7" height="5" fill="#008751" />
+        <rect x="7" y="14" width="3" height="3" fill="#FFFFFF" />
+        <rect x="53" y="27" width="3" height="7" fill="#7E2553" />
+        <rect x="49" y="22" width="11" height="6" fill="#008751" />
+        <rect x="51" y="18" width="7" height="4" fill="#FFFFFF" />
+        {/* Snowy Ground */}
+        <rect x="0" y="33" width="64" height="15" fill="#EFF6FF" />
+        <rect x="0" y="33" width="64" height="2" fill="#FFFFFF" />
+        <rect x="0" y="42" width="64" height="6" fill="#DBEAFE" />
+      </svg>
+    );
+  }
+
+  if (bg === 'sakura') {
+    return (
+      <svg
+        viewBox="0 0 64 48"
+        preserveAspectRatio="none"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full pointer-events-none"
+      >
+        {/* Soft Pink Spring Sky */}
+        <rect x="0" y="0" width="64" height="33" fill="#FFE4EC" />
+        <rect x="0" y="0" width="64" height="14" fill="#FBCFE8" />
+        {/* Sakura Tree Trunk & Blossoms */}
+        <rect x="5" y="18" width="4" height="16" fill="#7E2553" />
+        <rect x="0" y="8" width="16" height="11" fill="#FF77A8" />
+        <rect x="3" y="5" width="12" height="5" fill="#FFB3D1" />
+        <rect x="48" y="20" width="4" height="14" fill="#7E2553" />
+        <rect x="44" y="10" width="20" height="11" fill="#FF77A8" />
+        <rect x="47" y="7" width="14" height="5" fill="#FFB3D1" />
+        {/* Floating Petals */}
+        <rect x="22" y="11" width="2" height="2" fill="#FF77A8" />
+        <rect x="34" y="18" width="2" height="2" fill="#FFB3D1" />
+        <rect x="28" y="26" width="2" height="2" fill="#FF77A8" />
+        {/* Spring Grass */}
+        <rect x="0" y="33" width="64" height="15" fill="#4ADE80" />
+        <rect x="0" y="33" width="64" height="2" fill="#86EFAC" />
+        <rect x="14" y="37" width="2" height="2" fill="#FFB3D1" />
+        <rect x="42" y="39" width="2" height="2" fill="#FF77A8" />
+      </svg>
+    );
+  }
+
+  if (bg === 'space') {
+    return (
+      <svg
+        viewBox="0 0 64 48"
+        preserveAspectRatio="none"
+        shapeRendering="crispEdges"
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full pointer-events-none"
+      >
+        {/* Deep Space */}
+        <rect x="0" y="0" width="64" height="48" fill="#13162D" />
+        {/* Subtle Nebula Band */}
+        <rect x="0" y="16" width="64" height="14" fill="#2B1E4A" opacity="0.65" />
+        <rect x="12" y="20" width="40" height="6" fill="#4C1D95" opacity="0.45" />
+        {/* Ringed Pixel Planet */}
+        <rect x="46" y="7" width="10" height="10" fill="#FFA300" />
+        <rect x="48" y="9" width="6" height="2" fill="#FFEC27" />
+        <rect x="42" y="11" width="18" height="2" fill="#83E0FF" />
+        {/* Stars */}
+        <rect x="7" y="6" width="2" height="2" fill="#FFF1E8" />
+        <rect x="22" y="10" width="1" height="1" fill="#FFEC27" />
+        <rect x="34" y="6" width="2" height="2" fill="#83E0FF" />
+        <rect x="12" y="28" width="2" height="2" fill="#FFEC27" />
+        <rect x="54" y="30" width="2" height="2" fill="#FFF1E8" />
+        <rect x="28" y="36" width="1" height="1" fill="#FFF1E8" />
+        {/* Moon Surface */}
+        <rect x="0" y="37" width="64" height="11" fill="#475569" />
+        <rect x="0" y="37" width="64" height="2" fill="#94A3B8" />
+        <rect x="10" y="41" width="5" height="2" fill="#334155" />
+        <rect x="46" y="42" width="6" height="2" fill="#334155" />
+      </svg>
+    );
+  }
+
   // night
   return (
     <svg
@@ -184,6 +339,17 @@ export const CAT_ACCESSORIES: CatAccessoryInfo[] = [
   { id: 'glasses', label: 'Glasses', unlockDays: 0 },
   { id: 'white_dress', label: 'Dress', unlockDays: 0 },
   { id: 'bee_suit', label: 'Bee', unlockDays: 0 },
+  // Adventure, Cute & Outfit Set
+  { id: 'frog_hat', label: 'Frog', unlockDays: 0 },
+  { id: 'bunny_ears', label: 'Bunny', unlockDays: 0 },
+  { id: 'pirate_hat', label: 'Pirate', unlockDays: 0 },
+  { id: 'astro_helm', label: 'Astro', unlockDays: 0 },
+  { id: 'cowboy_hat', label: 'Cowboy', unlockDays: 0 },
+  { id: 'flower_crown', label: 'Flowers', unlockDays: 0 },
+  { id: 'cape', label: 'Cape', unlockDays: 0 },
+  { id: 'tuxedo_suit', label: 'Tux', unlockDays: 0 },
+  { id: 'overalls', label: 'Denim', unlockDays: 0 },
+  { id: 'kimono', label: 'Kimono', unlockDays: 0 },
   // 5 weekly streak level-up cosmetics (7D, 14D, 21D, 28D, 35D)
   { id: 'halo', label: 'Halo', unlockDays: 7 },
   { id: 'wizard', label: 'Wizard', unlockDays: 14 },
@@ -941,6 +1107,123 @@ export default function PixelCat({
               <rect x="6" y="15" width="8" height="1" fill="#1D2B53" />
               <rect x="3" y="12" width="2" height="2" fill="#83E0FF" />
               <rect x="15" y="12" width="2" height="2" fill="#83E0FF" />
+            </g>
+          )}
+
+          {has('frog_hat') && (
+            <g>
+              {/* Cute Green Frog Hat with popping eyes */}
+              <rect x="4" y="2" width="12" height="3" fill="#008751" />
+              <rect x="5" y="3" width="10" height="2" fill="#00E436" />
+              <rect x="5" y="0" width="3" height="3" fill="#008751" />
+              <rect x="12" y="0" width="3" height="3" fill="#008751" />
+              <rect x="6" y="1" width="2" height="2" fill="#FFFFFF" />
+              <rect x="12" y="1" width="2" height="2" fill="#FFFFFF" />
+              <rect x="6" y="1" width="1" height="1" fill="#1D2B53" />
+              <rect x="13" y="1" width="1" height="1" fill="#1D2B53" />
+            </g>
+          )}
+
+          {has('bunny_ears') && (
+            <g>
+              {/* Tall Bunny Ears with dark outline & pink inner */}
+              <rect x="5" y="0" width="3" height="4" fill="#1D2B53" />
+              <rect x="12" y="0" width="3" height="4" fill="#1D2B53" />
+              <rect x="6" y="0" width="2" height="4" fill="#FFFFFF" />
+              <rect x="12" y="0" width="2" height="4" fill="#FFFFFF" />
+              <rect x="6" y="1" width="1" height="2" fill="#FF77A8" />
+              <rect x="13" y="1" width="1" height="2" fill="#FF77A8" />
+            </g>
+          )}
+
+          {has('pirate_hat') && (
+            <g>
+              {/* Pirate Captain Hat with skull emblem */}
+              <rect x="2" y="3" width="16" height="2" fill="#1D2B53" />
+              <rect x="4" y="1" width="12" height="3" fill="#111827" />
+              <rect x="6" y="0" width="8" height="1" fill="#111827" />
+              <rect x="3" y="4" width="14" height="1" fill="#FFA300" />
+              <rect x="9" y="1" width="2" height="2" fill="#FFF1E8" />
+            </g>
+          )}
+
+          {has('astro_helm') && (
+            <g>
+              {/* Retro Astronaut Helmet Bubble */}
+              <rect x="3" y="3" width="14" height="1" fill="#1D2B53" />
+              <rect x="2" y="4" width="1" height="7" fill="#1D2B53" />
+              <rect x="17" y="4" width="1" height="7" fill="#1D2B53" />
+              <rect x="3" y="11" width="14" height="1" fill="#FFFFFF" />
+              <rect x="4" y="4" width="12" height="7" fill="#83E0FF" opacity="0.28" />
+              <rect x="4" y="5" width="2" height="2" fill="#FFFFFF" opacity="0.75" />
+            </g>
+          )}
+
+          {has('cowboy_hat') && (
+            <g>
+              {/* Brown Western Cowboy Hat */}
+              <rect x="2" y="3" width="2" height="1" fill="#7E2553" />
+              <rect x="16" y="3" width="2" height="1" fill="#7E2553" />
+              <rect x="3" y="4" width="14" height="1" fill="#AB5236" />
+              <rect x="6" y="1" width="8" height="3" fill="#AB5236" />
+              <rect x="6" y="3" width="8" height="1" fill="#FFEC27" />
+              <rect x="7" y="1" width="2" height="1" fill="#7E2553" />
+              <rect x="11" y="1" width="2" height="1" fill="#7E2553" />
+            </g>
+          )}
+
+          {has('flower_crown') && (
+            <g>
+              {/* Spring Flower Crown */}
+              <rect x="5" y="3" width="10" height="2" fill="#008751" />
+              <rect x="5" y="2" width="2" height="2" fill="#FF77A8" />
+              <rect x="9" y="2" width="2" height="2" fill="#FFEC27" />
+              <rect x="13" y="2" width="2" height="2" fill="#29ADFF" />
+              <rect x="7" y="3" width="2" height="1" fill="#FFF1E8" />
+              <rect x="11" y="3" width="2" height="1" fill="#FF004D" />
+            </g>
+          )}
+
+          {has('cape') && (
+            <g>
+              {/* Heroic Red Cape with Gold Clasp */}
+              <rect x="4" y="12" width="2" height="6" fill="#FF004D" />
+              <rect x="14" y="12" width="2" height="6" fill="#FF004D" />
+              <rect x="5" y="11" width="10" height="2" fill="#B51748" />
+              <rect x="9" y="11" width="2" height="2" fill="#FFEC27" />
+            </g>
+          )}
+
+          {has('tuxedo_suit') && (
+            <g>
+              {/* Formal Tuxedo Suit with Red Bowtie */}
+              <rect x="6" y="12" width="8" height="5" fill="#111827" />
+              <rect x="9" y="12" width="2" height="4" fill="#FFFFFF" />
+              <rect x="8" y="12" width="4" height="1" fill="#FF004D" />
+              <rect x="9" y="14" width="1" height="1" fill="#1D2B53" />
+            </g>
+          )}
+
+          {has('overalls') && (
+            <g>
+              {/* Blue Denim Overalls with Gold Buttons */}
+              <rect x="6" y="13" width="8" height="4" fill="#2563EB" />
+              <rect x="6" y="12" width="2" height="2" fill="#1D4ED8" />
+              <rect x="12" y="12" width="2" height="2" fill="#1D4ED8" />
+              <rect x="6" y="13" width="1" height="1" fill="#FFEC27" />
+              <rect x="13" y="13" width="1" height="1" fill="#FFEC27" />
+              <rect x="8" y="14" width="4" height="2" fill="#1D4ED8" />
+            </g>
+          )}
+
+          {has('kimono') && (
+            <g>
+              {/* Festive Indigo & Pink Sash Kimono */}
+              <rect x="5" y="12" width="10" height="5" fill="#1D2B53" />
+              <rect x="6" y="12" width="8" height="5" fill="#29ADFF" />
+              <rect x="6" y="14" width="8" height="2" fill="#FF77A8" />
+              <rect x="9" y="14" width="2" height="2" fill="#FFEC27" />
+              <rect x="8" y="12" width="4" height="1" fill="#FFF1E8" />
             </g>
           )}
 
