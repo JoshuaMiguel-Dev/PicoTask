@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { markLegacyRestoreStatus } from '../utils/streakUtils';
 import PixelCat, {
   CAT_VARIANTS,
   CAT_VARIANT_STORAGE_KEY,
@@ -85,6 +86,7 @@ export default function StartupScreen({ onFinish }: StartupScreenProps) {
     localStorage.setItem(CAT_VARIANT_STORAGE_KEY, catVariant);
     saveCatAccessories(catAccessories);
     localStorage.setItem(ONBOARDED_KEY, 'true');
+    markLegacyRestoreStatus('ineligible');
     setCatName(finalCatName);
     setIsBooting(true);
   }

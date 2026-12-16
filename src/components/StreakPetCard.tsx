@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import { calculateStreakSummary, type CatMood } from '../utils/streakUtils';
+import StreakRescueModal from './StreakRescueModal';
+import LegacyStreakRestoreModal from './LegacyStreakRestoreModal';
 import PixelCat, {
   CAT_BACKGROUNDS,
   CAT_BG_STORAGE_KEY,
@@ -67,6 +69,9 @@ export default function StreakPetCard() {
   const [draftAccessories, setDraftAccessories] =
     useState<CatAccessory[]>(catAccessories);
   const [draftBg, setDraftBg] = useState<CatBackground>(catBg);
+  const [isRescueOpen, setIsRescueOpen] = useState(false);
+  const [isLegacyRestoreOpen, setIsLegacyRestoreOpen] = useState(false);
+  const [, setStreakRevision] = useState(0);
 
   const allTasks = useLiveQuery(() => db.tasks.toArray(), []);
   const summary = calculateStreakSummary(allTasks ?? []);
@@ -161,6 +166,30 @@ export default function StreakPetCard() {
 
   return (
     <>
+      {/* 8-Bit Timing Bar Streak Rescue Mini-Game (3 tries, 5 Savers/month) */}
+      <StreakRescueModal
+        isOpen={isRescueOpen}
+        onClose={() => {
+          setIsRescueOpen(false);
+          setStreakRevision((v) => v + 1);
+        }}
+        onRescued={() => setStreakRevision((v) => v + 1)}
+        missedGapDates={summary.missedGapDates}
+        rescuableStreakCount={summary.rescuableStreakCount}
+        catName={catName}
+        catVariant={catVariant}
+        catAccessories={catAccessories}
+      />
+
+      {/* One-Time Existing-User Legacy Streak Selector (1..Best Streak) */}
+      <LegacyStreakRestoreModal
+        isOpen={isLegacyRestoreOpen}
+        onClose={() => setIsLegacyRestoreOpen(false)}
+        onRestored={() => setStreakRevision((v) => v + 1)}
+        bestStreakCount={summary.bestStreakCount}
+        completedTodayCount={summary.completedTodayCount}
+      />
+
       {/* Cat Wardrobe & Name Customizer Modal (For Existing Users) */}
       {isCustomizing &&
         createPortal(
@@ -405,7 +434,13 @@ export default function StreakPetCard() {
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span
+              title="Monthly Streak Savers (resets to 5/5 on the 1st)"
+              className="bg-pico-blue border-2 border-pico-navy text-pico-navy px-1.5 py-0.5 font-heading text-[7px] sm:text-[8px] uppercase tabular-nums"
+            >
+              Savers:{summary.saversRemaining}/{summary.saversLimit}
+            </span>
             <span className="bg-pico-orange border-2 border-pico-navy text-pico-navy px-1.5 py-0.5 font-heading text-[8px] uppercase tabular-nums">
               LV.{summary.level}
             </span>
@@ -414,6 +449,39 @@ export default function StreakPetCard() {
             </div>
           </div>
         </div>
+
+        {/* Streak Saver Rescue / One-Time Legacy Restore Action Bar */}
+        {(summary.canRescueStreak || summary.canLegacyRestore) && (
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-pico-cream border-2 border-pico-navy px-2.5 py-1.5">
+            {summary.canRescueStreak ? (
+              <>
+                <span className="font-heading text-[7px] sm:text-[8px] uppercase text-pico-navy">
+                  Missed {summary.missedGapDates.length}d — Rescue {summary.rescuableStreakCount}D Streak?
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsRescueOpen(true)}
+                  className="pixel-btn min-h-8 px-2.5 py-1 bg-pico-green text-pico-cream font-heading text-[8px] uppercase shrink-0"
+                >
+                  [Save Streak]
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="font-heading text-[7px] sm:text-[8px] uppercase text-pico-navy">
+                  Lost your old streak before Savers? (1× Restore)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsLegacyRestoreOpen(true)}
+                  className="pixel-btn min-h-8 px-2.5 py-1 bg-pico-orange text-pico-navy font-heading text-[8px] uppercase shrink-0"
+                >
+                  [Restore Streak]
+                </button>
+              </>
+            )}
+          </div>
+        )}
 
         {/* Main Side-by-Side Companion Body */}
         <div className="flex items-stretch gap-3">
