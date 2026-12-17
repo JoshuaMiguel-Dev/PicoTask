@@ -8,7 +8,6 @@ import DeadlineBanner from './components/DeadlineBanner';
 import FloatingTimerOverlay from './components/FloatingTimerOverlay';
 import PwaStatusPill from './components/PwaStatusPill';
 import SettingsModal, { PixelGearIcon } from './components/SettingsModal';
-import PicoHome, { PixelHomeIcon } from './components/PicoHome';
 import StartupScreen from './components/StartupScreen';
 import TasksPage from './pages/TasksPage';
 import CalendarPage from './pages/CalendarPage';
@@ -17,7 +16,7 @@ import FinancePage from './pages/FinancePage';
 import GamesPage from './pages/GamesPage';
 import AboutPage from './pages/AboutPage';
 
-type NavTab = 'tasks' | 'calendar' | 'clock' | 'finance' | 'games' | 'about' | 'home';
+type NavTab = 'tasks' | 'calendar' | 'clock' | 'finance' | 'games' | 'about';
 
 export default function App() {
   const [hasLaunched, setHasLaunched] = useState<boolean>(false);
@@ -143,21 +142,6 @@ export default function App() {
               >
                 <PixelGearIcon />
               </button>
-
-              {/* PicoHome 16-Bit Cozy Sanctuary Button beside Settings */}
-              <button
-                type="button"
-                onClick={() => setActiveTab((prev) => (prev === 'home' ? 'tasks' : 'home'))}
-                aria-label="Open PicoHome"
-                title="PicoHome (16-Bit Cozy Cat Sanctuary)"
-                className={`pixel-btn min-w-8 min-h-8 p-1.5 flex items-center justify-center ${
-                  activeTab === 'home'
-                    ? 'bg-pico-green text-pico-cream'
-                    : 'bg-pico-cream text-pico-navy'
-                }`}
-              >
-                <PixelHomeIcon />
-              </button>
             </div>
           </div>
         </header>
@@ -239,7 +223,6 @@ export default function App() {
           {activeTab === 'finance' && <FinancePage />}
           {activeTab === 'games' && <GamesPage />}
           {activeTab === 'about' && <AboutPage />}
-          {activeTab === 'home' && <PicoHome />}
         </main>
 
         {/* Locked Bottom Navigation Bar (6 Tabs: Tasks, Cal, Clock, Cash, Game, About) */}

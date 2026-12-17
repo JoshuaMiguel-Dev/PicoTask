@@ -37,8 +37,8 @@ export default function AboutPage() {
           <p className="text-sm sm:text-base text-pico-navy leading-snug">
             <strong>PicoTask</strong> is an offline-first Progressive Web App designed
             to sit on your phone or desk while you study—combining deadline tracking,
-            a monthly planner, a focus timer, a customizable streak cat,{' '}
-            <strong>PicoHome</strong>, a budget log, and 8-bit break games in one console.
+            a monthly planner, a focus timer, a customizable streak cat, a budget log,
+            and 8-bit break games in one console.
           </p>
         </div>
       </section>
@@ -64,22 +64,6 @@ export default function AboutPage() {
               more) in <strong>[Style]</strong>. Missed a day? Use one of your{' '}
               <strong>5 monthly Streak Savers</strong> to beat a 3-try Timing Bar
               rescue mini-game and bridge up to 3 missed days!
-            </p>
-          </div>
-
-          <div className="border-2 border-pico-navy bg-pico-cream p-3">
-            <span className="bg-pico-green text-pico-cream border border-pico-navy px-1.5 py-0.5 font-heading text-[8px] uppercase mr-2">
-              [PicoHome]
-            </span>
-            <strong className="text-pico-navy">16-Bit Multi-Room Cat Sanctuary (Top-Right Icon):</strong>
-            <p className="text-pico-gray mt-1 text-sm">
-              Tap the house icon beside Settings to visit <strong>Living</strong>,{' '}
-              <strong>Bedroom</strong>, and <strong>Garden</strong> rooms in warm 16-bit
-              pixel art. Watch up to 4 cats (your Streak Cat, Mochi, Oreo &amp; Biscuit)
-              walk, climb the cat tree, eat, and nap on furniture! Includes{' '}
-              <strong>Day / Sunset / Night</strong> lighting, zoom &amp; pan up to{' '}
-              <strong>250%</strong>, curated furniture decorating, Cozy &amp; Xmas
-              presets, and <strong>3 Save Slots</strong>.
             </p>
           </div>
 
@@ -153,7 +137,7 @@ export default function AboutPage() {
         </h3>
         <p className="text-sm text-pico-gray leading-relaxed">
           All of your tasks, schedule reminders, focus sessions, cat customizations,
-          Streak Savers, PicoHome saves, high scores, and budget entries are stored
+          Streak Savers, high scores, and budget entries are stored
           directly on your device using <strong>IndexedDB</strong> and a{' '}
           <strong>PWA Service Worker</strong>. No account login is required, and it
           works even in Airplane Mode.
