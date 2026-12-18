@@ -8,6 +8,11 @@ import DeadlineBanner from './components/DeadlineBanner';
 import FloatingTimerOverlay from './components/FloatingTimerOverlay';
 import PwaStatusPill from './components/PwaStatusPill';
 import SettingsModal, { PixelGearIcon } from './components/SettingsModal';
+import PixelSnowfall, {
+  getSavedSnowfallEnabled,
+  PixelSnowflakeIcon,
+  SNOWFALL_STORAGE_KEY,
+} from './components/PixelSnowfall';
 import StartupScreen from './components/StartupScreen';
 import TasksPage from './pages/TasksPage';
 import CalendarPage from './pages/CalendarPage';
@@ -23,6 +28,9 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('tasks');
   const [isImmersive, setIsImmersive] = useState<boolean>(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
+  const [snowEnabled, setSnowEnabled] = useState<boolean>(() =>
+    getSavedSnowfallEnabled(),
+  );
   const now = useClock();
   const timer = useFocusTimer();
   const externalTimer = useExternalTimerWindow(timer);
@@ -80,18 +88,40 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  function toggleSnowfall() {
+    setSnowEnabled((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(SNOWFALL_STORAGE_KEY, String(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  }
+
   if (!hasLaunched) {
-    return <StartupScreen onFinish={() => setHasLaunched(true)} />;
+    return (
+      <>
+        <PixelSnowfall enabled={snowEnabled} />
+        <StartupScreen onFinish={() => setHasLaunched(true)} />
+      </>
+    );
   }
 
   return (
     <div className="fixed inset-0 w-full h-dvh overflow-hidden bg-pico-navy/10 flex justify-center">
-      {/* Settings Modal (Fullscreen, Notifications, Reset Account) */}
+      {/* 8-Bit Falling Snow Overlay */}
+      <PixelSnowfall enabled={snowEnabled} />
+
+      {/* Settings Modal (Fullscreen, Snowfall, Notifications, Reset Account) */}
       <SettingsModal
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
         isImmersive={isImmersive}
         onToggleImmersive={() => void toggleImmersiveFullscreen()}
+        snowEnabled={snowEnabled}
+        onToggleSnow={toggleSnowfall}
       />
 
       {/* External Floating Timer Fallback Portal (Desktop Document PiP / Popup) */}
@@ -130,6 +160,21 @@ export default function App() {
                 className="pixel-btn bg-pico-navy text-pico-cream px-2.5 py-1 font-heading text-[10px] sm:text-xs tabular-nums"
               >
                 {format(now, 'HH:mm:ss')}
+              </button>
+
+              {/* Falling Snow Quick Toggle Button */}
+              <button
+                type="button"
+                onClick={toggleSnowfall}
+                aria-label={snowEnabled ? 'Turn off falling snow' : 'Turn on falling snow'}
+                title={snowEnabled ? 'Falling Snow: ON (tap to toggle)' : 'Falling Snow: OFF (tap to toggle)'}
+                className={`pixel-btn min-w-8 min-h-8 p-1.5 flex items-center justify-center ${
+                  snowEnabled
+                    ? 'bg-pico-blue text-pico-navy'
+                    : 'bg-pico-cream text-pico-gray'
+                }`}
+              >
+                <PixelSnowflakeIcon />
               </button>
 
               {/* Small Pixel Gear Settings Button */}

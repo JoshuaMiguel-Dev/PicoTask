@@ -386,6 +386,25 @@
   animation: tile-twinkle 3.4s steps(2, end) infinite 1.2s;
 }
 
+/* 8-Bit Falling Snow Overlay */
+@keyframes pixel-snow-fall {
+  0% {
+    transform: translate3d(0, -16px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 18px), 52dvh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 18px) * -0.5), 106dvh, 0);
+  }
+}
+
+.animate-pixel-snow {
+  animation-name: pixel-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-flap,
   .animate-power-on,
@@ -399,7 +418,8 @@
   .animate-cat-spin-return,
   .animate-tile-star,
   .animate-tile-twinkle-1,
-  .animate-tile-twinkle-2 {
+  .animate-tile-twinkle-2,
+  .animate-pixel-snow {
     animation: none;
   }
 }

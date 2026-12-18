@@ -18,6 +18,8 @@ interface SettingsModalProps {
   onClose: () => void;
   isImmersive: boolean;
   onToggleImmersive: () => void;
+  snowEnabled: boolean;
+  onToggleSnow: () => void;
 }
 
 /**
@@ -55,6 +57,8 @@ export default function SettingsModal({
   onClose,
   isImmersive,
   onToggleImmersive,
+  snowEnabled,
+  onToggleSnow,
 }: SettingsModalProps) {
   const [confirmReset, setConfirmReset] = useState(false);
   const [notifStatus, setNotifStatus] = useState<NotificationStatus>(() =>
@@ -188,6 +192,30 @@ export default function SettingsModal({
             }`}
           >
             {isImmersive ? 'Full: ON' : 'Full: OFF'}
+          </button>
+        </div>
+
+        {/* 1b. Falling Snow Effect */}
+        <div className="bg-pico-cream border-2 border-pico-navy p-3 flex items-center justify-between gap-2">
+          <div>
+            <span className="font-heading text-[9px] uppercase text-pico-navy block">
+              Falling Snow
+            </span>
+            <span className="text-xs text-pico-gray">
+              8-bit winter snowfall overlay
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={onToggleSnow}
+            className={`pixel-btn min-h-9 px-3 py-1 font-heading text-[8px] uppercase ${
+              snowEnabled
+                ? 'bg-pico-blue text-pico-navy'
+                : 'bg-pico-peach text-pico-navy'
+            }`}
+          >
+            {snowEnabled ? 'Snow: ON' : 'Snow: OFF'}
           </button>
         </div>
 
