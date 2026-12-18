@@ -13,6 +13,7 @@ import PixelSnowfall, {
   PixelSnowflakeIcon,
   SNOWFALL_STORAGE_KEY,
 } from './components/PixelSnowfall';
+import ChristmasTreeStudio, { PixelTreeIcon } from './components/ChristmasTreeStudio';
 import StartupScreen from './components/StartupScreen';
 import TasksPage from './pages/TasksPage';
 import CalendarPage from './pages/CalendarPage';
@@ -21,7 +22,7 @@ import FinancePage from './pages/FinancePage';
 import GamesPage from './pages/GamesPage';
 import AboutPage from './pages/AboutPage';
 
-type NavTab = 'tasks' | 'calendar' | 'clock' | 'finance' | 'games' | 'about';
+type NavTab = 'tasks' | 'calendar' | 'clock' | 'finance' | 'games' | 'about' | 'tree';
 
 export default function App() {
   const [hasLaunched, setHasLaunched] = useState<boolean>(false);
@@ -162,6 +163,21 @@ export default function App() {
                 {format(now, 'HH:mm:ss')}
               </button>
 
+              {/* Mini Christmas Tree Decorator Button */}
+              <button
+                type="button"
+                onClick={() => setActiveTab((prev) => (prev === 'tree' ? 'tasks' : 'tree'))}
+                aria-label="Open Mini Christmas Tree Decorator"
+                title="Decorate Mini Christmas Tree & Save Story"
+                className={`pixel-btn min-w-8 min-h-8 p-1.5 flex items-center justify-center ${
+                  activeTab === 'tree'
+                    ? 'bg-pico-green text-pico-cream'
+                    : 'bg-pico-cream text-pico-navy'
+                }`}
+              >
+                <PixelTreeIcon />
+              </button>
+
               {/* Falling Snow Quick Toggle Button */}
               <button
                 type="button"
@@ -268,6 +284,7 @@ export default function App() {
           {activeTab === 'finance' && <FinancePage />}
           {activeTab === 'games' && <GamesPage />}
           {activeTab === 'about' && <AboutPage />}
+          {activeTab === 'tree' && <ChristmasTreeStudio />}
         </main>
 
         {/* Locked Bottom Navigation Bar (6 Tabs: Tasks, Cal, Clock, Cash, Game, About) */}
