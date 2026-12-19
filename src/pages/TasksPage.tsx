@@ -15,12 +15,16 @@ import {
   type NotificationStatus,
 } from '../utils/notificationUtils';
 import StreakPetCard from '../components/StreakPetCard';
+import PixelNotepad, { loadSavedNotes } from '../components/PixelNotepad';
 import TaskForm from '../components/TaskForm';
 import TaskItem from '../components/TaskItem';
 
 type FilterMode = 'all' | 'active' | 'completed';
+type TasksSubTab = 'tasks' | 'notepad';
 
 export default function TasksPage() {
+  const [subTab, setSubTab] = useState<TasksSubTab>('tasks');
+  const [notesCount, setNotesCount] = useState<number>(() => loadSavedNotes().length);
   const [filter, setFilter] = useState<FilterMode>('all');
   const [isAdding, setIsAdding] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
@@ -103,6 +107,51 @@ export default function TasksPage() {
       {/* 1. Streak Companion Console Card */}
       <StreakPetCard />
 
+      {/* 1b. Tasks / Notepad Mode Switcher (keeps bottom nav uncluttered) */}
+      <div
+        role="tablist"
+        aria-label="Tasks or Notepad view"
+        className="grid grid-cols-2 gap-2"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={subTab === 'tasks'}
+          onClick={() => setSubTab('tasks')}
+          className={`pixel-btn min-h-10 py-2 font-heading text-[9px] sm:text-[10px] uppercase flex items-center justify-center gap-1.5 ${
+            subTab === 'tasks'
+              ? 'bg-pico-navy text-pico-cream'
+              : 'bg-pico-cream text-pico-navy'
+          }`}
+        >
+          <span>Tasks</span>
+          <span className="bg-pico-red text-pico-cream px-1.5 py-0.5 text-[7px] tabular-nums">
+            {activeCount}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={subTab === 'notepad'}
+          onClick={() => setSubTab('notepad')}
+          className={`pixel-btn min-h-10 py-2 font-heading text-[9px] sm:text-[10px] uppercase flex items-center justify-center gap-1.5 ${
+            subTab === 'notepad'
+              ? 'bg-pico-navy text-pico-cream'
+              : 'bg-pico-cream text-pico-navy'
+          }`}
+        >
+          <span>Notepad</span>
+          <span className="bg-pico-blue text-pico-navy px-1.5 py-0.5 text-[7px] tabular-nums">
+            {notesCount}
+          </span>
+        </button>
+      </div>
+
+      {subTab === 'notepad' ? (
+        <PixelNotepad onNotesCountChange={setNotesCount} />
+      ) : (
+        <>
       {/* 2. Unified Task Ledger Control Deck */}
       <section className="pixel-card p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -230,6 +279,8 @@ export default function TasksPage() {
             />
           ))}
         </div>
+      )}
+        </>
       )}
     </div>
   );
