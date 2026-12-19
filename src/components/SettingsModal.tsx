@@ -12,6 +12,7 @@ import {
   subscribeToWebPush,
   type WebPushState,
 } from '../utils/pushUtils';
+import { CONSOLE_THEMES, type ConsoleThemeId } from '../utils/themeUtils';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -20,6 +21,8 @@ interface SettingsModalProps {
   onToggleImmersive: () => void;
   snowEnabled: boolean;
   onToggleSnow: () => void;
+  consoleTheme: ConsoleThemeId;
+  onSelectTheme: (theme: ConsoleThemeId) => void;
 }
 
 /**
@@ -59,6 +62,8 @@ export default function SettingsModal({
   onToggleImmersive,
   snowEnabled,
   onToggleSnow,
+  consoleTheme,
+  onSelectTheme,
 }: SettingsModalProps) {
   const [confirmReset, setConfirmReset] = useState(false);
   const [notifStatus, setNotifStatus] = useState<NotificationStatus>(() =>
@@ -149,7 +154,7 @@ export default function SettingsModal({
       aria-label="App Settings"
       className="fixed inset-0 z-[9999] bg-pico-navy/80 p-3 flex items-center justify-center overflow-hidden touch-none"
     >
-      <div className="w-full max-w-sm pixel-card-peach p-4 space-y-4 border-4 border-pico-navy">
+      <div className="w-full max-w-sm max-h-[90dvh] overflow-y-auto pixel-card-peach p-4 space-y-3.5 border-4 border-pico-navy">
         {/* Top Modal Header */}
         <div className="flex items-center justify-between border-b-2 border-pico-navy pb-2">
           <div className="flex items-center gap-2 text-pico-navy">
@@ -169,6 +174,51 @@ export default function SettingsModal({
           >
             X
           </button>
+        </div>
+
+        {/* 0. 8-Bit Console Theme Picker (6 Palettes) */}
+        <div className="bg-pico-cream border-2 border-pico-navy p-3 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-heading text-[9px] uppercase text-pico-navy">
+              Console Theme
+            </span>
+            <span className="font-heading text-[7px] uppercase text-pico-gray">
+              6 Palettes
+            </span>
+          </div>
+
+          <div className="grid grid-cols-3 gap-1.5">
+            {CONSOLE_THEMES.map((t) => {
+              const active = consoleTheme === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => onSelectTheme(t.id)}
+                  className={`pixel-btn px-1.5 py-1.5 flex items-center justify-center gap-1 font-heading text-[7px] uppercase ${
+                    active
+                      ? 'bg-pico-navy text-pico-cream'
+                      : 'bg-pico-peach text-pico-navy'
+                  }`}
+                >
+                  <span
+                    className="w-2.5 h-2.5 border border-pico-navy shrink-0 flex overflow-hidden"
+                    aria-hidden="true"
+                  >
+                    <span
+                      className="w-1/2 h-full block"
+                      style={{ backgroundColor: t.swatchBg }}
+                    />
+                    <span
+                      className="w-1/2 h-full block"
+                      style={{ backgroundColor: t.swatchPanel }}
+                    />
+                  </span>
+                  <span className="truncate">{t.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* 1. Fullscreen Immersive Mode */}

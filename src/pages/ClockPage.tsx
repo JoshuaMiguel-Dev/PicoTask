@@ -13,6 +13,7 @@ import {
 } from '../hooks/useFocusTimer';
 import type { ExternalTimerWindowController } from '../hooks/useExternalTimerWindow';
 import FlipDigitCard from '../components/FlipDigitCard';
+import AmbientSoundBar from '../components/AmbientSoundBar';
 
 interface ClockPageProps {
   timer: FocusTimerState;
@@ -762,6 +763,9 @@ export default function ClockPage({ timer, external }: ClockPageProps) {
             )}
           </section>
         )}
+
+        {/* Offline Procedural Study Ambient Noise (Rain, Brown, Fire, Wind) */}
+        <AmbientSoundBar />
       </div>
     </>
   );

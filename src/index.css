@@ -24,6 +24,97 @@
   --shadow-pixel: #1D2B53;
 }
 
+/* 8-Bit Console Themes (Switchable in Settings) */
+[data-console-theme="midnight"] {
+  --color-pico-cream: #172033;
+  --color-pico-peach: #222F4B;
+  --color-pico-navy: #EDE4D3;
+  --color-pico-gray: #9FB0CC;
+  --color-pico-red: #FF4D79;
+  --color-pico-blue: #4CC9F0;
+  --color-pico-green: #10B981;
+  --color-pico-orange: #FBBF24;
+  --surface-bg: #172033;
+  --surface-card: #172033;
+  --surface-panel: #222F4B;
+  --surface-input: #101726;
+  --ink-primary: #EDE4D3;
+  --border-pixel: #EDE4D3;
+  --shadow-pixel: #0A0F1A;
+}
+
+[data-console-theme="gameboy"] {
+  --color-pico-cream: #E0F8D0;
+  --color-pico-peach: #88C070;
+  --color-pico-navy: #081820;
+  --color-pico-gray: #346856;
+  --color-pico-red: #204631;
+  --color-pico-blue: #65A85A;
+  --color-pico-green: #346856;
+  --color-pico-orange: #B0D890;
+  --surface-bg: #E0F8D0;
+  --surface-card: #E0F8D0;
+  --surface-panel: #88C070;
+  --surface-input: #ECFAE2;
+  --ink-primary: #081820;
+  --border-pixel: #081820;
+  --shadow-pixel: #081820;
+}
+
+[data-console-theme="sakura"] {
+  --color-pico-cream: #FFF0F5;
+  --color-pico-peach: #FFD1E3;
+  --color-pico-navy: #3D1635;
+  --color-pico-gray: #7A4E6E;
+  --color-pico-red: #E11D64;
+  --color-pico-blue: #60A5FA;
+  --color-pico-green: #15803D;
+  --color-pico-orange: #F59E0B;
+  --surface-bg: #FFF0F5;
+  --surface-card: #FFF0F5;
+  --surface-panel: #FFD1E3;
+  --surface-input: #FFFFFF;
+  --ink-primary: #3D1635;
+  --border-pixel: #3D1635;
+  --shadow-pixel: #3D1635;
+}
+
+[data-console-theme="winter"] {
+  --color-pico-cream: #F0F8FF;
+  --color-pico-peach: #CBE6FF;
+  --color-pico-navy: #102A43;
+  --color-pico-gray: #486581;
+  --color-pico-red: #E11D48;
+  --color-pico-blue: #38BDF8;
+  --color-pico-green: #0F766E;
+  --color-pico-orange: #F59E0B;
+  --surface-bg: #F0F8FF;
+  --surface-card: #F0F8FF;
+  --surface-panel: #CBE6FF;
+  --surface-input: #FFFFFF;
+  --ink-primary: #102A43;
+  --border-pixel: #102A43;
+  --shadow-pixel: #102A43;
+}
+
+[data-console-theme="espresso"] {
+  --color-pico-cream: #231A16;
+  --color-pico-peach: #362822;
+  --color-pico-navy: #F5E6D3;
+  --color-pico-gray: #BFA995;
+  --color-pico-red: #E76F51;
+  --color-pico-blue: #63B3ED;
+  --color-pico-green: #52B788;
+  --color-pico-orange: #F4A261;
+  --surface-bg: #231A16;
+  --surface-card: #231A16;
+  --surface-panel: #362822;
+  --surface-input: #1A1310;
+  --ink-primary: #F5E6D3;
+  --border-pixel: #F5E6D3;
+  --shadow-pixel: #100B09;
+}
+
 @layer base {
   * {
     border-radius: 0px !important;
@@ -114,7 +205,7 @@
 }
 
 .pixel-input {
-  background-color: #FFFFFF;
+  background-color: var(--surface-input);
   color: var(--color-pico-navy);
   border: 2px solid var(--color-pico-navy);
   box-shadow: inset 2px 2px 0px rgba(29, 43, 83, 0.15);

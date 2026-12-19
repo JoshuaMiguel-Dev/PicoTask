@@ -4,6 +4,11 @@ import { useClock } from './hooks/useClock';
 import { useFocusTimer } from './hooks/useFocusTimer';
 import { useExternalTimerWindow } from './hooks/useExternalTimerWindow';
 import { useWakeLock } from './hooks/useWakeLock';
+import {
+  applyConsoleTheme,
+  getSavedConsoleTheme,
+  type ConsoleThemeId,
+} from './utils/themeUtils';
 import DeadlineBanner from './components/DeadlineBanner';
 import FloatingTimerOverlay from './components/FloatingTimerOverlay';
 import PwaStatusPill from './components/PwaStatusPill';
@@ -32,6 +37,9 @@ export default function App() {
   const [snowEnabled, setSnowEnabled] = useState<boolean>(() =>
     getSavedSnowfallEnabled(),
   );
+  const [consoleTheme, setConsoleTheme] = useState<ConsoleThemeId>(() =>
+    getSavedConsoleTheme(),
+  );
   const now = useClock();
   const timer = useFocusTimer();
   const externalTimer = useExternalTimerWindow(timer);
@@ -40,13 +48,14 @@ export default function App() {
   useEffect(() => {
     document.documentElement.removeAttribute('data-theme');
     localStorage.removeItem('pico_dark_mode_v1');
+    applyConsoleTheme(consoleTheme);
 
     function handleFsChange() {
       setIsImmersive(Boolean(document.fullscreenElement));
     }
     document.addEventListener('fullscreenchange', handleFsChange);
     return () => document.removeEventListener('fullscreenchange', handleFsChange);
-  }, []);
+  }, [consoleTheme]);
 
   async function toggleImmersiveFullscreen() {
     try {
@@ -115,7 +124,7 @@ export default function App() {
       {/* 8-Bit Falling Snow Overlay */}
       <PixelSnowfall enabled={snowEnabled} />
 
-      {/* Settings Modal (Fullscreen, Snowfall, Notifications, Reset Account) */}
+      {/* Settings Modal (Theme, Fullscreen, Snowfall, Notifications, Reset Account) */}
       <SettingsModal
         isOpen={isSettingsOpen}
         onClose={() => setIsSettingsOpen(false)}
@@ -123,6 +132,11 @@ export default function App() {
         onToggleImmersive={() => void toggleImmersiveFullscreen()}
         snowEnabled={snowEnabled}
         onToggleSnow={toggleSnowfall}
+        consoleTheme={consoleTheme}
+        onSelectTheme={(id) => {
+          setConsoleTheme(id);
+          applyConsoleTheme(id);
+        }}
       />
 
       {/* External Floating Timer Fallback Portal (Desktop Document PiP / Popup) */}
