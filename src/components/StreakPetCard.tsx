@@ -20,6 +20,7 @@ import PixelCat, {
   WEEKLY_ACCESSORIES,
   type CatAccessory,
   type CatBackground,
+  type CatPatReaction,
   type CatVariant,
 } from './PixelCat';
 
@@ -41,6 +42,7 @@ const MOOD_BADGES: Record<CatMood, { label: string; bg: string }> = {
 export default function StreakPetCard() {
   const [isPetted, setIsPetted] = useState(false);
   const [isSuperCombo, setIsSuperCombo] = useState(false);
+  const [patReaction, setPatReaction] = useState<CatPatReaction>('none');
   const [secretPhase, setSecretPhase] = useState<
     'idle' | 'vanishing' | 'gone' | 'returning'
   >('idle');
@@ -116,13 +118,23 @@ export default function StreakPetCard() {
 
     setIsPetted(false);
     setIsSuperCombo(false);
+    setPatReaction('none');
 
     setPatCount((prev) => {
       const next = prev + 1;
-      const reachedFiveCombo = next % 5 === 0;
+      const mod = next % 5;
+      const nextReaction: CatPatReaction =
+        mod === 0
+          ? 'super'
+          : mod === 2
+            ? 'wiggle'
+            : mod === 3
+              ? 'hop'
+              : 'pat';
 
       window.requestAnimationFrame(() => {
-        if (reachedFiveCombo) {
+        setPatReaction(nextReaction);
+        if (nextReaction === 'super') {
           setIsSuperCombo(true);
         } else {
           setIsPetted(true);
@@ -132,7 +144,8 @@ export default function StreakPetCard() {
       resetTimerRef.current = window.setTimeout(() => {
         setIsPetted(false);
         setIsSuperCombo(false);
-      }, reachedFiveCombo ? 950 : 780);
+        setPatReaction('none');
+      }, nextReaction === 'super' ? 950 : 780);
 
       return next;
     });
@@ -499,6 +512,7 @@ export default function StreakPetCard() {
                 size="md"
                 isPetted={isPetted}
                 isSuperCombo={isSuperCombo}
+                patReaction={patReaction}
                 secretPhase={secretPhase}
                 variant={catVariant}
                 accessories={catAccessories}
@@ -520,9 +534,13 @@ export default function StreakPetCard() {
                     ? `*WHEEEEE!!* ${catName} spun right back in!`
                     : isSuperCombo
                       ? `*SUPER ZOOMIES!!* ${catName} did a 5-pat backflip!`
-                      : isPetted
-                        ? `Purrrr! ${catName} loves the headpats!`
-                        : summary.statusMessage}
+                      : patReaction === 'wiggle'
+                        ? `*WIGGLE PURR!* ${catName} is doing a happy shimmy!`
+                        : patReaction === 'hop'
+                          ? `*BOING! BOING!* ${catName} hopped with joy!`
+                          : isPetted
+                            ? `Purrrr! ${catName} loves the headpats!`
+                            : summary.statusMessage}
                 &rdquo;
               </p>
             </div>

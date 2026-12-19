@@ -274,6 +274,168 @@
   animation: tail-wag 220ms steps(2, end) infinite;
 }
 
+/* Rich Idle & Reaction Cat Animations */
+@keyframes cat-idle-bob {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-1px) scaleY(1.02);
+  }
+}
+
+@keyframes cat-sleep-breathe {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+  }
+  50% {
+    transform: scaleY(0.95) scaleX(1.03);
+  }
+}
+
+@keyframes cat-zzz-float {
+  0% {
+    transform: translate(0, 1px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate(1px, -1px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(2px, -2px);
+    opacity: 0.25;
+  }
+}
+
+@keyframes cat-ear-twitch {
+  0%,
+  86%,
+  100% {
+    transform: translateY(0);
+  }
+  90% {
+    transform: translateY(1px);
+  }
+  94% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes cat-eye-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes cat-tail-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes cat-heart-idle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes cat-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-7deg) scale(1.05, 0.95);
+  }
+  40% {
+    transform: rotate(7deg) scale(0.96, 1.05);
+  }
+  60% {
+    transform: rotate(-5deg) scale(1.03, 0.97);
+  }
+  80% {
+    transform: rotate(4deg) scale(0.98, 1.02);
+  }
+}
+
+@keyframes cat-happy-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  15% {
+    transform: translateY(2px) scale(1.12, 0.86);
+  }
+  35% {
+    transform: translateY(-7px) scale(0.94, 1.08);
+  }
+  55% {
+    transform: translateY(1px) scale(1.08, 0.9);
+  }
+  75% {
+    transform: translateY(-5px) scale(0.96, 1.05);
+  }
+}
+
+.animate-cat-idle {
+  animation: cat-idle-bob 2.2s steps(2, end) infinite;
+  transform-origin: bottom center;
+}
+
+.animate-cat-breathe {
+  animation: cat-sleep-breathe 2.8s steps(2, end) infinite;
+  transform-origin: bottom center;
+}
+
+.animate-zzz-float {
+  animation: cat-zzz-float 2.2s steps(3, end) infinite;
+}
+
+.animate-ear-twitch {
+  animation: cat-ear-twitch 4.6s steps(2, end) infinite;
+  transform-origin: center bottom;
+}
+
+.animate-eye-blink {
+  animation: cat-eye-blink 4.2s steps(2, end) infinite;
+  transform-origin: center 8px;
+}
+
+.animate-tail-sway {
+  animation: cat-tail-sway 1.6s steps(3, end) infinite;
+  transform-origin: 16px 15px;
+}
+
+.animate-heart-idle {
+  animation: cat-heart-idle 1.4s steps(2, end) infinite;
+}
+
+.animate-cat-wiggle {
+  animation: cat-wiggle 720ms steps(6, end) forwards;
+  transform-origin: bottom center;
+}
+
+.animate-cat-hop {
+  animation: cat-happy-hop 780ms steps(6, end) forwards;
+  transform-origin: bottom center;
+}
+
 /* 5-Pat Combo: Super Zoomies Backflip Animation */
 @keyframes cat-super-flip {
   0% {
@@ -419,7 +581,16 @@
   .animate-tile-star,
   .animate-tile-twinkle-1,
   .animate-tile-twinkle-2,
-  .animate-pixel-snow {
+  .animate-pixel-snow,
+  .animate-cat-idle,
+  .animate-cat-breathe,
+  .animate-zzz-float,
+  .animate-ear-twitch,
+  .animate-eye-blink,
+  .animate-tail-sway,
+  .animate-heart-idle,
+  .animate-cat-wiggle,
+  .animate-cat-hop {
     animation: none;
   }
 }

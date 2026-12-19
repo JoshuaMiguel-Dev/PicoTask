@@ -246,6 +246,88 @@ function px(
   ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
 }
 
+// Crisp 4x5 integer pixel bitmap font so canvas & 1080x1920 Story PNG text has zero browser blur!
+const PIXEL_FONT_4X5: Record<string, string[]> = {
+  A: ['0110', '1001', '1111', '1001', '1001'],
+  B: ['1110', '1001', '1110', '1001', '1110'],
+  C: ['0111', '1000', '1000', '1000', '0111'],
+  D: ['1110', '1001', '1001', '1001', '1110'],
+  E: ['1111', '1000', '1110', '1000', '1111'],
+  F: ['1111', '1000', '1110', '1000', '1000'],
+  G: ['0111', '1000', '1011', '1001', '0111'],
+  H: ['1001', '1001', '1111', '1001', '1001'],
+  I: ['111', '010', '010', '010', '111'],
+  J: ['0011', '0001', '0001', '1001', '0110'],
+  K: ['1001', '1010', '1100', '1010', '1001'],
+  L: ['1000', '1000', '1000', '1000', '1111'],
+  M: ['10001', '11011', '10101', '10001', '10001'],
+  N: ['1001', '1101', '1011', '1001', '1001'],
+  O: ['0110', '1001', '1001', '1001', '0110'],
+  P: ['1110', '1001', '1110', '1000', '1000'],
+  Q: ['0110', '1001', '1001', '1011', '0111'],
+  R: ['1110', '1001', '1110', '1010', '1001'],
+  S: ['0111', '1000', '0110', '0001', '1110'],
+  T: ['111', '010', '010', '010', '010'],
+  U: ['1001', '1001', '1001', '1001', '0110'],
+  V: ['1001', '1001', '1001', '0110', '0110'],
+  W: ['10001', '10001', '10101', '11011', '10001'],
+  X: ['1001', '0110', '0110', '0110', '1001'],
+  Y: ['1001', '1001', '0110', '0110', '0110'],
+  Z: ['1111', '0010', '0100', '1000', '1111'],
+  '0': ['0110', '1011', '1101', '1001', '0110'],
+  '1': ['010', '110', '010', '010', '111'],
+  '2': ['1110', '0001', '0110', '1000', '1111'],
+  '3': ['1110', '0001', '0110', '0001', '1110'],
+  '4': ['1001', '1001', '1111', '0001', '0001'],
+  '5': ['1111', '1000', '1110', '0001', '1110'],
+  '6': ['0111', '1000', '1110', '1001', '0110'],
+  '7': ['1111', '0001', '0010', '0100', '0100'],
+  '8': ['0110', '1001', '0110', '1001', '0110'],
+  '9': ['0110', '1001', '0111', '0001', '1110'],
+  '!': ['1', '1', '1', '0', '1'],
+  '?': ['1110', '0001', '0110', '0000', '0100'],
+  '.': ['0', '0', '0', '0', '1'],
+  ',': ['00', '00', '00', '01', '10'],
+  '-': ['000', '000', '111', '000', '000'],
+  "'": ['1', '1', '0', '0', '0'],
+  '&': ['0110', '1010', '0100', '1011', '0111'],
+  ':': ['0', '1', '0', '1', '0'],
+  '+': ['000', '010', '111', '010', '000'],
+  '*': ['010', '111', '010', '000', '000'],
+  ' ': ['00', '00', '00', '00', '00'],
+};
+
+function drawCenteredPixelText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  centerX: number,
+  topY: number,
+  color: string,
+  scale = 1,
+) {
+  const clean = text.toUpperCase();
+  const glyphs = clean.split('').map((ch) => PIXEL_FONT_4X5[ch] ?? PIXEL_FONT_4X5[' ']);
+  const totalWidth =
+    glyphs.reduce((sum, g) => sum + g[0].length * scale, 0) +
+    Math.max(0, glyphs.length - 1) * scale;
+
+  let cursorX = Math.round(centerX - totalWidth / 2);
+  const startY = Math.round(topY);
+  ctx.fillStyle = color;
+
+  for (const glyph of glyphs) {
+    for (let r = 0; r < glyph.length; r++) {
+      const row = glyph[r];
+      for (let c = 0; c < row.length; c++) {
+        if (row[c] === '1') {
+          ctx.fillRect(cursorX + c * scale, startY + r * scale, scale, scale);
+        }
+      }
+    }
+    cursorX += (glyph[0].length + 1) * scale;
+  }
+}
+
 export function drawDecorationPixel(
   ctx: CanvasRenderingContext2D,
   id: DecorId,
@@ -521,16 +603,12 @@ export function renderTreeSceneToCanvas(
     );
   }
 
-  // 2. Story Top Banner Caption
+  // 2. Story Top Banner Caption (100% Crisp Pixel Bitmap Font!)
   const captionText = (design.caption.trim() || 'MERRY CHRISTMAS!').toUpperCase();
-  px(ctx, 14, 14, TREE_W - 28, 22, '#1D2B53');
-  px(ctx, 16, 16, TREE_W - 32, 18, '#FFF1E8');
-  px(ctx, 16, 16, TREE_W - 32, 2, '#FF004D');
-  ctx.fillStyle = '#1D2B53';
-  ctx.font = 'bold 8px monospace';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(captionText.slice(0, 20), TREE_W / 2, 26);
+  px(ctx, 12, 13, TREE_W - 24, 22, '#1D2B53');
+  px(ctx, 14, 15, TREE_W - 28, 18, '#FFF1E8');
+  px(ctx, 14, 15, TREE_W - 28, 2, '#FF004D');
+  drawCenteredPixelText(ctx, captionText.slice(0, 22), TREE_W / 2, 22, '#1D2B53', 1);
 
   // 3. Tree Trunk & Foliage Palette
   const treePal =
@@ -723,12 +801,8 @@ export function renderTreeSceneToCanvas(
     px(ctx, 48, 256, 84, 4, '#FF004D');
   }
 
-  // 8. Story Footer Stamp (Clean Instagram/FB Story frame!)
-  px(ctx, 28, 286, TREE_W - 56, 18, '#1D2B53');
-  px(ctx, 30, 288, TREE_W - 60, 14, '#FFCCAA');
-  ctx.fillStyle = '#1D2B53';
-  ctx.font = 'bold 7px monospace';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('PICOTASK • MY XMAS TREE', TREE_W / 2, 295);
+  // 8. Story Footer Stamp (100% Crisp Pixel Bitmap Font!)
+  px(ctx, 22, 286, TREE_W - 44, 18, '#1D2B53');
+  px(ctx, 24, 288, TREE_W - 48, 14, '#FFCCAA');
+  drawCenteredPixelText(ctx, 'PICOTASK * XMAS TREE', TREE_W / 2, 293, '#1D2B53', 1);
 }

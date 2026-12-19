@@ -420,11 +420,14 @@ export function toggleAccessorySelection(
   return [...current, target];
 }
 
+export type CatPatReaction = 'none' | 'pat' | 'wiggle' | 'hop' | 'super';
+
 interface PixelCatProps {
   mood: CatMood;
   size?: 'sm' | 'md' | 'lg';
   isPetted?: boolean;
   isSuperCombo?: boolean;
+  patReaction?: CatPatReaction;
   secretPhase?: 'idle' | 'vanishing' | 'gone' | 'returning';
   variant?: CatVariant;
   accessory?: CatAccessory;
@@ -470,6 +473,7 @@ export default function PixelCat({
   size = 'md',
   isPetted = false,
   isSuperCombo = false,
+  patReaction = 'none',
   secretPhase = 'idle',
   variant = 'gray',
   accessory = 'none',
@@ -500,19 +504,36 @@ export default function PixelCat({
     );
   }
 
+  const effectiveReaction: CatPatReaction =
+    patReaction !== 'none'
+      ? patReaction
+      : isSuperCombo
+        ? 'super'
+        : isPetted
+          ? 'pat'
+          : 'none';
+
   const animClass =
     secretPhase === 'vanishing'
       ? 'animate-cat-vanish'
       : secretPhase === 'returning'
         ? 'animate-cat-spin-return'
-        : isSuperCombo
+        : effectiveReaction === 'super'
           ? 'animate-cat-super'
-          : isPetted
-            ? 'animate-cat-pat'
-            : 'transition-transform duration-150';
+          : effectiveReaction === 'wiggle'
+            ? 'animate-cat-wiggle'
+            : effectiveReaction === 'hop'
+              ? 'animate-cat-hop'
+              : effectiveReaction === 'pat'
+                ? 'animate-cat-pat'
+                : mood === 'sleepy'
+                  ? 'animate-cat-breathe'
+                  : mood === 'happy' || mood === 'neutral'
+                    ? 'animate-cat-idle'
+                    : 'transition-transform duration-150';
 
   const isActiveReaction =
-    isPetted || isSuperCombo || secretPhase === 'returning';
+    effectiveReaction !== 'none' || secretPhase === 'returning';
   const colors = PALETTES[variant] ?? PALETTES.gray;
 
   return (
@@ -528,12 +549,14 @@ export default function PixelCat({
       {mood === 'sleepy' && !isActiveReaction ? (
         <g>
           {/* Floating Zzz in PICO Blue */}
-          <rect x="17" y="2" width="3" height="1" fill="#29ADFF" />
-          <rect x="18" y="3" width="1" height="1" fill="#29ADFF" />
-          <rect x="17" y="4" width="3" height="1" fill="#29ADFF" />
+          <g className="animate-zzz-float">
+            <rect x="17" y="2" width="3" height="1" fill="#29ADFF" />
+            <rect x="18" y="3" width="1" height="1" fill="#29ADFF" />
+            <rect x="17" y="4" width="3" height="1" fill="#29ADFF" />
 
-          <rect x="20" y="5" width="2" height="1" fill="#29ADFF" />
-          <rect x="20" y="6" width="2" height="1" fill="#29ADFF" />
+            <rect x="20" y="5" width="2" height="1" fill="#29ADFF" />
+            <rect x="20" y="6" width="2" height="1" fill="#29ADFF" />
+          </g>
 
           {/* Ears */}
           <rect x="4" y="7" width="3" height="2" fill="#1D2B53" />
@@ -689,7 +712,7 @@ export default function PixelCat({
         <g>
           {/* Floating Heart when HAPPY or PETTED */}
           {(mood === 'happy' || isActiveReaction) && (
-            <g className={isActiveReaction ? 'animate-heart-float' : ''}>
+            <g className={isActiveReaction ? 'animate-heart-float' : 'animate-heart-idle'}>
               <rect x="18" y="2" width="2" height="1" fill="#FF004D" />
               <rect x="21" y="2" width="2" height="1" fill="#FF004D" />
               <rect x="17" y="3" width="7" height="2" fill="#FF004D" />
@@ -723,7 +746,7 @@ export default function PixelCat({
               <rect x="14" y="5" width="2" height="1" fill={colors.stripe} />
             </g>
           ) : (
-            <g>
+            <g className="animate-ear-twitch">
               <rect x="4" y="2" width="2" height="1" fill="#1D2B53" />
               <rect x="3" y="3" width="4" height="2" fill="#1D2B53" />
               <rect x="4" y="4" width="2" height="1" fill={colors.earInner} />
@@ -799,7 +822,7 @@ export default function PixelCat({
               <rect x="14" y="9" width="1" height="2" fill="#29ADFF" />
             </g>
           ) : (
-            <g>
+            <g className="animate-eye-blink">
               <rect x="5" y="7" width="2" height="2" fill="#1D2B53" />
               <rect x="5" y="7" width="1" height="1" fill="#FFF1E8" />
 
@@ -1234,7 +1257,7 @@ export default function PixelCat({
               <rect x="15" y="16" width="3" height="1" fill={colors.stripe} />
             </g>
           ) : (
-            <g className={isActiveReaction ? 'animate-tail-wag' : ''}>
+            <g className={isActiveReaction ? 'animate-tail-wag' : 'animate-tail-sway'}>
               <rect x="15" y="14" width="3" height="3" fill="#1D2B53" />
               <rect x="17" y="11" width="3" height="4" fill="#1D2B53" />
               <rect x="18" y="9" width="2" height="2" fill="#1D2B53" />
