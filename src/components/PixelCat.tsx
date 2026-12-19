@@ -48,12 +48,16 @@ export type CatAccessory =
   | 'cape'
   | 'tuxedo_suit'
   | 'overalls'
-  | 'kimono';
+  | 'kimono'
+  | 'trophy_crown'
+  | 'diamond_halo'
+  | 'legend_aura';
 
 export interface CatAccessoryInfo {
   id: CatAccessory;
   label: string;
   unlockDays: number;
+  unlockTrophies?: number;
 }
 
 export const CAT_VARIANT_STORAGE_KEY = 'pico_cat_variant_v1';
@@ -356,10 +360,21 @@ export const CAT_ACCESSORIES: CatAccessoryInfo[] = [
   { id: 'headphones', label: 'Beats', unlockDays: 21 },
   { id: 'monocle', label: 'Monocle', unlockDays: 28 },
   { id: 'wings', label: 'Wings', unlockDays: 35 },
+  // 3 Secret Trophy Milestone Cosmetics (5, 10, 15 trophies)
+  { id: 'trophy_crown', label: 'Royal', unlockDays: 0, unlockTrophies: 5 },
+  { id: 'diamond_halo', label: 'Diamond', unlockDays: 0, unlockTrophies: 10 },
+  { id: 'legend_aura', label: 'Aura', unlockDays: 0, unlockTrophies: 15 },
 ];
 
-export const STARTER_ACCESSORIES = CAT_ACCESSORIES.filter((a) => a.unlockDays === 0);
-export const WEEKLY_ACCESSORIES = CAT_ACCESSORIES.filter((a) => a.unlockDays > 0);
+export const STARTER_ACCESSORIES = CAT_ACCESSORIES.filter(
+  (a) => a.unlockDays === 0 && !a.unlockTrophies,
+);
+export const WEEKLY_ACCESSORIES = CAT_ACCESSORIES.filter(
+  (a) => a.unlockDays > 0,
+);
+export const TROPHY_ACCESSORIES = CAT_ACCESSORIES.filter(
+  (a) => Boolean(a.unlockTrophies),
+);
 
 export function getSavedCatVariant(): CatVariant {
   const val = localStorage.getItem(CAT_VARIANT_STORAGE_KEY);
@@ -704,6 +719,32 @@ export default function PixelCat({
               <rect x="12" y="7" width="4" height="2" fill="#FFF1E8" />
               <rect x="13" y="9" width="4" height="2" fill="#29ADFF" />
               <rect x="12" y="8" width="1" height="2" fill="#1D2B53" />
+            </g>
+          )}
+          {has('trophy_crown') && (
+            <g>
+              <rect x="6" y="4" width="7" height="3" fill="#1D2B53" />
+              <rect x="6" y="5" width="7" height="2" fill="#FFEC27" />
+              <rect x="6" y="4" width="1" height="1" fill="#FFEC27" />
+              <rect x="9" y="3" width="1" height="2" fill="#FFEC27" />
+              <rect x="12" y="4" width="1" height="1" fill="#FFEC27" />
+              <rect x="9" y="5" width="1" height="1" fill="#29ADFF" />
+            </g>
+          )}
+          {has('diamond_halo') && (
+            <g>
+              <rect x="5" y="4" width="8" height="1" fill="#83E0FF" />
+              <rect x="6" y="3" width="6" height="1" fill="#FFFFFF" />
+              <rect x="4" y="5" width="1" height="1" fill="#29ADFF" />
+              <rect x="13" y="5" width="1" height="1" fill="#29ADFF" />
+            </g>
+          )}
+          {has('legend_aura') && (
+            <g className="animate-heart-idle">
+              <rect x="1" y="6" width="1" height="1" fill="#FFEC27" />
+              <rect x="19" y="8" width="1" height="1" fill="#29ADFF" />
+              <rect x="15" y="4" width="1" height="1" fill="#FF77A8" />
+              <rect x="3" y="16" width="1" height="1" fill="#00E436" />
             </g>
           )}
         </g>
@@ -1247,6 +1288,45 @@ export default function PixelCat({
               <rect x="6" y="14" width="8" height="2" fill="#FF77A8" />
               <rect x="9" y="14" width="2" height="2" fill="#FFEC27" />
               <rect x="8" y="12" width="4" height="1" fill="#FFF1E8" />
+            </g>
+          )}
+
+          {has('trophy_crown') && (
+            <g>
+              {/* Secret Milestone (5 Trophies): Jeweled Royal Trophy Crown */}
+              <rect x="5" y="1" width="10" height="4" fill="#1D2B53" />
+              <rect x="6" y="2" width="8" height="2" fill="#FFEC27" />
+              <rect x="6" y="1" width="1" height="1" fill="#FFEC27" />
+              <rect x="9" y="0" width="2" height="2" fill="#FFEC27" />
+              <rect x="13" y="1" width="1" height="1" fill="#FFEC27" />
+              <rect x="7" y="2" width="1" height="1" fill="#FF004D" />
+              <rect x="9" y="2" width="2" height="1" fill="#29ADFF" />
+              <rect x="12" y="2" width="1" height="1" fill="#00E436" />
+            </g>
+          )}
+
+          {has('diamond_halo') && (
+            <g>
+              {/* Secret Milestone (10 Trophies): Shimmering Diamond Halo */}
+              <rect x="5" y="0" width="10" height="1" fill="#83E0FF" />
+              <rect x="7" y="0" width="6" height="1" fill="#FFFFFF" />
+              <rect x="4" y="1" width="1" height="1" fill="#29ADFF" />
+              <rect x="15" y="1" width="1" height="1" fill="#29ADFF" />
+              <rect x="5" y="2" width="10" height="1" fill="#29ADFF" />
+              <rect x="8" y="2" width="4" height="1" fill="#FFFFFF" />
+            </g>
+          )}
+
+          {has('legend_aura') && (
+            <g className="animate-heart-idle">
+              {/* Secret Milestone (15 Trophies): Sparkling Pixel Legend Aura */}
+              <rect x="1" y="4" width="1" height="3" fill="#FFEC27" />
+              <rect x="0" y="5" width="3" height="1" fill="#FFEC27" />
+              <rect x="20" y="5" width="1" height="3" fill="#29ADFF" />
+              <rect x="19" y="6" width="3" height="1" fill="#29ADFF" />
+              <rect x="2" y="13" width="2" height="2" fill="#FF77A8" />
+              <rect x="19" y="14" width="2" height="2" fill="#00E436" />
+              <rect x="10" y="0" width="2" height="1" fill="#FFFFFF" />
             </g>
           )}
 

@@ -3,8 +3,14 @@ import { createPortal } from 'react-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../db/db';
 import { calculateStreakSummary, type CatMood } from '../utils/streakUtils';
+import {
+  computeAchievements,
+  getPinnedTrophyId,
+  type TrophyId,
+} from '../utils/achievementUtils';
 import StreakRescueModal from './StreakRescueModal';
 import LegacyStreakRestoreModal from './LegacyStreakRestoreModal';
+import TrophyShelfModal, { PixelTrophyIcon } from './TrophyShelfModal';
 import PixelCat, {
   CAT_BACKGROUNDS,
   CAT_BG_STORAGE_KEY,
@@ -17,6 +23,7 @@ import PixelCat, {
   saveCatAccessories,
   STARTER_ACCESSORIES,
   toggleAccessorySelection,
+  TROPHY_ACCESSORIES,
   WEEKLY_ACCESSORIES,
   type CatAccessory,
   type CatBackground,
@@ -73,10 +80,28 @@ export default function StreakPetCard() {
   const [draftBg, setDraftBg] = useState<CatBackground>(catBg);
   const [isRescueOpen, setIsRescueOpen] = useState(false);
   const [isLegacyRestoreOpen, setIsLegacyRestoreOpen] = useState(false);
+  const [isTrophiesOpen, setIsTrophiesOpen] = useState(false);
+  const [pinnedTrophyId, setPinnedTrophyId] = useState<TrophyId | null>(() =>
+    getPinnedTrophyId(),
+  );
   const [, setStreakRevision] = useState(0);
 
   const allTasks = useLiveQuery(() => db.tasks.toArray(), []);
+  const allSchedules = useLiveQuery(() => db.schedules.toArray(), []);
+  const allSessions = useLiveQuery(() => db.sessions.toArray(), []);
+  const allTransactions = useLiveQuery(() => db.transactions.toArray(), []);
   const summary = calculateStreakSummary(allTasks ?? []);
+  const achievementData = computeAchievements({
+    tasks: allTasks ?? [],
+    schedules: allSchedules ?? [],
+    sessions: allSessions ?? [],
+    transactions: allTransactions ?? [],
+    bestStreakCount: summary.bestStreakCount,
+  });
+  const pinnedTrophy =
+    achievementData.trophies.find(
+      (t) => t.id === pinnedTrophyId && t.unlocked,
+    ) ?? null;
 
   function handlePetCat() {
     if (secretPhase !== 'idle') return;
@@ -201,6 +226,17 @@ export default function StreakPetCard() {
         onRestored={() => setStreakRevision((v) => v + 1)}
         bestStreakCount={summary.bestStreakCount}
         completedTodayCount={summary.completedTodayCount}
+      />
+
+      {/* Pixel Trophy Shelf & Achievements Modal */}
+      <TrophyShelfModal
+        isOpen={isTrophiesOpen}
+        onClose={() => setIsTrophiesOpen(false)}
+        trophies={achievementData.trophies}
+        unlockedCount={achievementData.unlockedCount}
+        totalCount={achievementData.totalCount}
+        pinnedId={pinnedTrophyId}
+        onPinChange={setPinnedTrophyId}
       />
 
       {/* Cat Wardrobe & Name Customizer Modal (For Existing Users) */}
@@ -384,6 +420,56 @@ export default function StreakPetCard() {
                 </div>
               </div>
 
+              {/* 3b. Secret Trophy Milestone Cosmetics (5 / 10 / 15 Trophies) */}
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <span className="font-heading text-[8px] uppercase text-pico-navy">
+                    Trophy Milestone Rewards:
+                  </span>
+                  <span className="font-heading text-[7px] uppercase text-pico-gray">
+                    ★ {achievementData.unlockedCount}/{achievementData.totalCount}
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {TROPHY_ACCESSORIES.map((acc) => {
+                    const req = acc.unlockTrophies ?? 5;
+                    const isUnlocked = achievementData.unlockedCount >= req;
+                    const isPicked = draftAccessories.includes(acc.id);
+                    return (
+                      <button
+                        key={acc.id}
+                        type="button"
+                        disabled={!isUnlocked}
+                        onClick={() => {
+                          if (isUnlocked) {
+                            setDraftAccessories((prev) =>
+                              toggleAccessorySelection(prev, acc.id),
+                            );
+                          }
+                        }}
+                        title={
+                          isUnlocked
+                            ? `${acc.label} (Unlocked at ${req} Trophies)`
+                            : `Earn ${req} trophies to unlock ${acc.label}`
+                        }
+                        className={`pixel-btn py-1 px-1 flex flex-col items-center justify-center font-heading text-[6px] sm:text-[7px] uppercase ${
+                          !isUnlocked
+                            ? 'bg-pico-cream/50 text-pico-gray opacity-60 cursor-not-allowed'
+                            : isPicked
+                              ? 'bg-pico-green text-pico-cream'
+                              : 'bg-pico-orange text-pico-navy'
+                        }`}
+                      >
+                        <span className="truncate max-w-full">{acc.label}</span>
+                        <span className="text-[6px] opacity-85">
+                          {isUnlocked ? '★' : `${req} Trophies`}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* 3. Cat Name */}
               <div>
                 <label
@@ -440,11 +526,34 @@ export default function StreakPetCard() {
             >
               [Style]
             </button>
+            <button
+              type="button"
+              onClick={() => setIsTrophiesOpen(true)}
+              title="Open Pixel Trophy Shelf"
+              className="border-2 border-pico-navy bg-pico-cream hover:bg-pico-orange px-1.5 py-0.5 font-heading text-[8px] uppercase text-pico-navy cursor-pointer tabular-nums"
+            >
+              [★ {achievementData.unlockedCount}/{achievementData.totalCount}]
+            </button>
             <span
               className={`border border-pico-navy px-1.5 py-0.5 font-heading text-[8px] uppercase ${badge.bg}`}
             >
               {badge.label}
             </span>
+            {pinnedTrophy && (
+              <button
+                type="button"
+                onClick={() => setIsTrophiesOpen(true)}
+                title={`Pinned Trophy: ${pinnedTrophy.name}`}
+                className="inline-flex items-center gap-1 border-2 border-pico-navy bg-pico-cream px-1.5 py-0.5 font-heading text-[7px] uppercase text-pico-navy cursor-pointer"
+              >
+                <PixelTrophyIcon
+                  unlocked
+                  color={pinnedTrophy.accentColor}
+                  className="w-3 h-3"
+                />
+                <span>{pinnedTrophy.titleReward}</span>
+              </button>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
